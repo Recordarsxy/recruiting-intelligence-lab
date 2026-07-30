@@ -2,7 +2,7 @@
 
 一个独立、脱敏、可公开体验的招聘工作流作品集项目。它把 JD 理解、搜索策略与候选人证据评估串成六步交互 Demo，用来展示 Shawn Xu 如何通过 Vibe Coding 把业务经验转化为可运行、可测试的系统。
 
-> 在线体验：公开地址将在首次生产部署后写入此处。
+> 在线体验：[recruiting-intelligence-lab-shawn.shawnxu331.chatgpt.site](https://recruiting-intelligence-lab-shawn.shawnxu331.chatgpt.site)
 
 ## 简历介绍
 

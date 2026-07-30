@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://recruiting-intelligence-lab-shawn.shawnxu331.chatgpt.site"),
   title: {
     default: "Recruiting Intelligence Lab · Shawn Xu",
     template: "%s · Recruiting Intelligence Lab",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     "把猎头寻访方法变成可运行的 AI 工作流：一个关于 JD 理解、搜索策略与候选人证据评估的交互作品。",
   authors: [{ name: "Shawn Xu" }],
   openGraph: {
+    url: "https://recruiting-intelligence-lab-shawn.shawnxu331.chatgpt.site",
     title: "Recruiting Intelligence Lab",
     description: "把猎头寻访方法，变成一套可运行的 AI 工作流。",
     type: "website",

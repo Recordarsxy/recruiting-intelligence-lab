@@ -27,6 +27,10 @@ test("production build serves the public homepage", async () => {
   assert.match(html, /Recruiting Intelligence Lab/);
   assert.match(html, /开始 3 分钟体验/);
   assert.match(html, /og-cover\.png/);
+  assert.match(
+    html,
+    /https:\/\/recruiting-intelligence-lab-shawn\.shawnxu331\.chatgpt\.site\/og-cover\.png/,
+  );
   assert.doesNotMatch(html, /codex-preview/);
 });
 
