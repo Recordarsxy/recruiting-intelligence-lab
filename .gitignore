@@ -31,7 +31,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# local Sites project binding
+# local hosting project binding
 /.openai/hosting.json
 
 # vercel
@@ -41,6 +41,8 @@ yarn-error.log*
 next-env.d.ts
 *.tsbuildinfo
 /dist/
+/static-dist/
+/.netlify/
 /.wrangler/
 /outputs/
 /work/

@@ -2,7 +2,7 @@
 
 一个独立、脱敏、可公开体验的招聘工作流作品集项目。它把 JD 理解、搜索策略与候选人证据评估串成六步交互 Demo，用来展示 Shawn Xu 如何通过 Vibe Coding 把业务经验转化为可运行、可测试的系统。
 
-> 在线体验：[recruiting-intelligence-lab-shawn.shawnxu331.chatgpt.site](https://recruiting-intelligence-lab-shawn.shawnxu331.chatgpt.site)
+> 在线体验：[recruiting-intelligence-lab-shawn.netlify.app](https://recruiting-intelligence-lab-shawn.netlify.app)
 
 ## 简历介绍
 
@@ -41,7 +41,7 @@ Shawn Xu 主导问题识别、需求拆解、流程与约束设计、证据规�
 - Next.js App Router API 兼容层（vinext）
 - 本地静态 `DemoScenario`，无业务后端 API
 - Vitest + Testing Library
-- Sites 托管
+- Netlify 静态托管
 
 ## 本地运行
 
@@ -60,7 +60,8 @@ npm run dev
 npm test
 npm run typecheck
 npm run lint
-npm run build
+npm run build:static
+npm run test:rendered
 ```
 
 测试覆盖 Demo 状态顺序、重新开始、候选人分组、评分证据、首页入口、完整交互路径和公开源码安全扫描。

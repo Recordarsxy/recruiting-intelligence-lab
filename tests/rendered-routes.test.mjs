@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render(pathname) {
@@ -29,7 +30,7 @@ test("production build serves the public homepage", async () => {
   assert.match(html, /og-cover\.png/);
   assert.match(
     html,
-    /https:\/\/recruiting-intelligence-lab-shawn\.shawnxu331\.chatgpt\.site\/og-cover\.png/,
+    /https:\/\/recruiting-intelligence-lab-shawn\.netlify\.app\/og-cover\.png/,
   );
   assert.doesNotMatch(html, /codex-preview/);
 });
@@ -42,4 +43,16 @@ test("production build supports direct access to the demo", async () => {
   assert.match(html, /阅读 JD/);
   assert.match(html, /预生成的模拟输出/);
   assert.match(html, /重新开始/);
+});
+
+test("static export contains both public routes", async () => {
+  const [homepage, demo] = await Promise.all([
+    readFile(new URL("../static-dist/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../static-dist/demo/index.html", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(homepage, /开始 3 分钟体验/);
+  assert.match(homepage, /https:\/\/github\.com\/Recordarsxy\/recruiting-intelligence-lab/);
+  assert.match(demo, /阅读 JD/);
+  assert.match(demo, /预生成的模拟输出/);
 });
