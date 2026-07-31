@@ -21,8 +21,20 @@ describe("portfolio homepage", () => {
       "href",
       "https://github.com/Recordarsxy/recruiting-intelligence-lab",
     );
+    expect(screen.getAllByRole("link", { name: /查看 V1.3 原型/ })[0]).toHaveAttribute(
+      "href",
+      "/v13",
+    );
     expect(screen.getByText("我负责什么")).toBeInTheDocument();
     expect(screen.getByText("AI 协助什么")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /最初，我想解决的是筛选效率/ })).toBeInTheDocument();
+    expect(screen.getByText(/岗位需求 → AI 岗位分析/)).toBeInTheDocument();
+    expect(screen.getByText(/原版曾在获授权的企业环境中/)).toBeInTheDocument();
+    expect(screen.getByText("V1.0")).toBeInTheDocument();
+    expect(screen.getByText("V1.1")).toBeInTheDocument();
+    expect(screen.getByText("V1.2")).toBeInTheDocument();
+    expect(screen.getByText("V1.3")).toBeInTheDocument();
+    expect(screen.getByText("Public Showcase")).toBeInTheDocument();
     expect(
       screen.getByText("公开作品集 Demo · 完全合成数据 · 本网站不收集访客数据"),
     ).toBeInTheDocument();
@@ -53,6 +65,10 @@ describe("three-minute demo", () => {
 
     await user.click(screen.getByRole("button", { name: "查看评分证据" }));
     expect(screen.getByRole("heading", { name: "评分证据与信息缺口" })).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", { name: "继续查看 V1.3 完整原型" }),
+    ).toHaveAttribute("href", "/v13");
 
     await user.click(screen.getByRole("button", { name: "一键重新体验" }));
     expect(screen.getByRole("heading", { name: "阅读 JD" })).toBeInTheDocument();

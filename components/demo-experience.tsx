@@ -216,7 +216,17 @@ export function DemoExperience() {
         <div className="demo-main">
           <div className="mobile-progress"><span>步骤 {state.stepIndex + 1} / {demoStepIds.length}</span><strong>{currentLabel}</strong><i><b style={{ width: progress }} /></i></div>
           {content}
-          <div className="demo-action-bar"><p><span>下一步</span>{state.stepId === "evidence" ? "回到案例起点" : stepLabels[demoStepIds[Math.min(state.stepIndex + 1, demoStepIds.length - 1)]]}</p><button className="button button-primary" type="button" onClick={handleAction}>{actionLabels[state.stepId]} <span aria-hidden="true">→</span></button></div>
+          <div className="demo-action-bar">
+            <p><span>下一步</span>{state.stepId === "evidence" ? "继续探索完整产品原型" : stepLabels[demoStepIds[Math.min(state.stepIndex + 1, demoStepIds.length - 1)]]}</p>
+            {state.stepId === "evidence" ? (
+              <div className="demo-finish-actions">
+                <Link className="button button-primary" href="/v13">继续查看 V1.3 完整原型 <span aria-hidden="true">→</span></Link>
+                <button className="button button-secondary" type="button" onClick={handleAction}>一键重新体验</button>
+              </div>
+            ) : (
+              <button className="button button-primary" type="button" onClick={handleAction}>{actionLabels[state.stepId]} <span aria-hidden="true">→</span></button>
+            )}
+          </div>
         </div>
       </div>
     </main>

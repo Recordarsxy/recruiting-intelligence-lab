@@ -1,3 +1,5 @@
+import { v13Scenario } from "../data/v13-scenario";
+
 const sourceUrl =
   "https://github.com/Recordarsxy/recruiting-intelligence-lab";
 
@@ -27,6 +29,45 @@ const workflow = [
   "证据评估",
 ];
 
+const implementationFlow = [
+  "岗位需求",
+  "AI 岗位分析",
+  "人工批准规则",
+  "AI 制定策略",
+  "本机服务保存状态",
+  "浏览器扩展执行只读操作",
+  "脱敏与证据评分",
+  "人工复核",
+];
+
+const versions = [
+  {
+    version: "V1.0",
+    title: "把筛选过程做成工作台",
+    body: "串联 JD、规则、模拟筛选、人工复核与导出，先验证完整业务闭环。",
+  },
+  {
+    version: "V1.1",
+    title: "加入可控的浏览器执行",
+    body: "增加 Manifest V3 只读扩展、一次性配对、dry-run、5 人试跑和失败暂停。",
+  },
+  {
+    version: "V1.2",
+    title: "让任务可追踪、可恢复",
+    body: "记录岗位变化、规则与搜索方案版本、任务历史、轮次进度和断点。",
+  },
+  {
+    version: "V1.3",
+    title: "形成自适应搜索战役",
+    body: "加入标签词典、首批校准、换向、分维评分和高匹配／待验证分组。",
+  },
+  {
+    version: "Public Showcase",
+    title: "脱离原环境公开展示",
+    body: "以合成数据和预生成输出重建体验，保留方法、决策点与安全边界。",
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -41,6 +82,7 @@ export default function Home() {
         <nav aria-label="主导航">
           <a href="#case">案例拆解</a>
           <a href="/demo">交互演示</a>
+          <a href="/v13">V1.3 原型</a>
           <a href={sourceUrl} target="_blank" rel="noreferrer">GitHub</a>
         </nav>
       </header>
@@ -58,6 +100,9 @@ export default function Home() {
             </a>
             <a className="button button-secondary" href={sourceUrl} target="_blank" rel="noreferrer">
               查看公开源码 <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button button-secondary" href="/v13">
+              查看 V1.3 原型 <span aria-hidden="true">→</span>
             </a>
           </div>
           <ul className="trust-list" aria-label="演示特性">
@@ -106,11 +151,11 @@ export default function Home() {
         <div className="problem-grid">
           <div>
             <p className="kicker">WHY THIS EXISTS</p>
-            <h2>招聘效率的问题，<br />常常不是“没有工具”。</h2>
+            <h2>最初，我想解决的是筛选效率。</h2>
           </div>
           <div className="problem-copy">
             <p>
-              JD 解读、关键词组合、候选人判断之间存在大量重复工作。更难的是，关键标准往往只存在招聘者的经验里，换一个岗位就要重新组织。
+              在实习业务中，我观察到 JD 解读、搜索组合、候选人查阅和人工复核之间存在大量重复劳动。这个项目最初的目标，是把这些步骤组织成一条更高效、也更容易复核的流程。
             </p>
             <blockquote>
               <span aria-hidden="true">“</span>
@@ -171,9 +216,39 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="implementation-section">
+        <div className="shell">
+          <div className="section-heading-row">
+            <div>
+              <div className="section-label">04 / 原版如何运行</div>
+              <h2>从岗位需求，到浏览器里的只读执行。</h2>
+            </div>
+            <p>公开版切断了真实连接，但保留整套系统的职责划分、人工安全门和失败暂停机制。</p>
+          </div>
+          <ol className="implementation-flow" aria-label="原版实现流程">
+            {implementationFlow.map((item, index) => (
+              <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>
+            ))}
+          </ol>
+          <p className="implementation-sentence">{implementationFlow.join(" → ")}</p>
+          <details className="technical-details">
+            <summary>展开查看具体功能如何实现</summary>
+            <div className="technical-grid">
+              <article><span>WORKBENCH</span><h3>React / Vite 工作台</h3><p>组织岗位、规则、任务与候选结果，让每次人工批准都有明确入口。</p></article>
+              <article><span>LOCAL STATE</span><h3>Express + SQLite</h3><p>本机服务保存规则版本、任务历史和断点；刷新界面不等于丢失运行进度。</p></article>
+              <article><span>AI LAYER</span><h3>DeepSeek 分析与策略</h3><p>配置后生成岗位理解和搜索策略；输出仍需经过结构校验与人工批准。</p></article>
+              <article><span>EXTENSION</span><h3>Edge / Chrome Manifest V3</h3><p>background service worker 通过一次性配对和心跳接收本机任务，只执行白名单内的语义操作。</p></article>
+              <article><span>CONTROLS</span><h3>预检、试跑与暂停</h3><p>先 dry-run，再限制首批最多 5 人；遇到登录失效、验证码或页面变化立即暂停。</p></article>
+              <article><span>PRIVACY</span><h3>字段过滤与人工复核</h3><p>只读取批准字段，进入本机服务前完成脱敏；证据不足的结论不自动淘汰候选人。</p></article>
+            </div>
+          </details>
+          <p className="origin-note">{v13Scenario.originNote}</p>
+        </div>
+      </section>
+
       <section className="proof-section">
         <div className="shell">
-          <div className="section-label light">04 / 可验证交付</div>
+          <div className="section-label light">05 / 可验证交付</div>
           <h2>不虚构效率数字，<br />只展示可以被检查的事实。</h2>
           <div className="proof-grid">
             <div><strong>6</strong><span>个连续步骤</span><p>从阅读 JD 到查看证据缺口</p></div>
@@ -187,7 +262,7 @@ export default function Home() {
         <div className="boundary-card">
           <div className="boundary-symbol" aria-hidden="true">◎</div>
           <div>
-            <div className="section-label">05 / 安全边界</div>
+            <div className="section-label">06 / 安全边界</div>
             <h2>能公开体验，也值得放心打开。</h2>
           </div>
           <ul>
@@ -202,15 +277,18 @@ export default function Home() {
       <section className="iteration-section shell">
         <div className="section-heading-row">
           <div>
-            <div className="section-label">06 / 版本迭代</div>
-            <h2>从业务原型，到独立作品。</h2>
+            <div className="section-label">07 / 版本迭代</div>
+            <h2>每一版，都在减少一个业务风险。</h2>
           </div>
           <p>保留方法，移除真实数据、内部系统和本机依赖，让项目可以被独立理解和验证。</p>
         </div>
         <ol className="timeline">
-          <li><span>V0.1</span><strong>识别业务问题</strong><p>在真实招聘工作观察中梳理重复步骤与判断节点。</p></li>
-          <li><span>V0.8</span><strong>拆除外部依赖</strong><p>将数据和结果改写为完全合成、可公开的固定案例。</p></li>
-          <li className="current"><span>V1.0</span><strong>形成作品集 Demo</strong><p>加入案例说明、交互路径、测试与隐私边界。</p></li>
+          {versions.map((item) => (
+            <li className={item.version === "Public Showcase" ? "current" : ""} key={item.version}>
+              <span>{item.version}</span><strong>{item.title}</strong><p>{item.body}</p>
+              {item.version === "V1.3" && <a href="/v13">查看 V1.3 原型 →</a>}
+            </li>
+          ))}
         </ol>
       </section>
 
@@ -220,7 +298,10 @@ export default function Home() {
             <p className="eyebrow"><span>TRY THE CASE</span> 约 3 分钟</p>
             <h2>现在，亲自走一遍这套工作流。</h2>
           </div>
-          <a className="button button-light" href="/demo">开始体验 <span aria-hidden="true">→</span></a>
+          <div className="closing-actions">
+            <a className="button button-light" href="/demo">开始体验 <span aria-hidden="true">→</span></a>
+            <a className="button button-outline-light" href="/v13">查看 V1.3 原型 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
 

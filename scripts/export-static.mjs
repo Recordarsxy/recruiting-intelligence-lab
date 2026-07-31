@@ -11,6 +11,7 @@ workerUrl.searchParams.set("static-export", `${Date.now()}`);
 const routes = [
   { pathname: "/", file: "index.html" },
   { pathname: "/demo", file: path.join("demo", "index.html") },
+  { pathname: "/v13", file: path.join("v13", "index.html") },
 ];
 
 const { default: worker } = await import(workerUrl.href);

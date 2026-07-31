@@ -1,6 +1,6 @@
 # Recruiting Intelligence Lab
 
-一个独立、脱敏、可公开体验的招聘工作流作品集项目。它把 JD 理解、搜索策略与候选人证据评估串成六步交互 Demo，用来展示 Shawn Xu 如何通过 Vibe Coding 把业务经验转化为可运行、可测试的系统。
+一个独立、脱敏、可公开体验的招聘工作流作品集项目。它包含三分钟招聘案例与 V1.3 Public Showcase，用来展示 Shawn Xu 如何通过 Vibe Coding 把业务经验转化为可运行、可测试、可解释的系统。
 
 > 在线体验：[recruiting-intelligence-lab-shawn.netlify.app](https://recruiting-intelligence-lab-shawn.netlify.app)
 
@@ -8,9 +8,13 @@
 
 独立识别招聘寻访中的重复性工作，通过 Vibe Coding 构建 AI 招聘工作流原型，将 JD 理解、搜索策略和候选人证据评估串联为可交互 Demo。
 
-## 可以体验什么
+## 体验入口
 
-公开案例使用虚构岗位“海外 SaaS 销售负责人”和完全合成的公司、候选人资料：
+- `/`：案例背景、个人职责、原版实现流程与 V1.0–V1.3 迭代
+- `/demo`：约三分钟的招聘工作流体验
+- `/v13`：V1.3 脱敏交互展示版
+
+两个交互入口均使用虚构岗位“海外 SaaS 销售负责人”和完全合成的公司、候选人资料。三分钟 Demo 包含：
 
 1. 阅读 JD
 2. 生成岗位理解
@@ -19,7 +23,9 @@
 5. 查看高匹配与待验证人才
 6. 查看评分证据与信息缺口
 
-所有“AI 输出”都是为公开演示稳定性准备的预生成结果。项目不连接真实 AI、招聘平台、数据库或公司系统。
+V1.3 展示进一步呈现配置 AI 后的岗位分析、规则 v1→v2、自适应搜索战役、人工安全门、浏览器扩展原运行机制与候选人证据快照。实际搜索按钮始终禁用。
+
+所有“AI 输出”都是为公开演示稳定性准备的预生成结果。项目不接收 API Key，不连接真实 AI、招聘平台、数据库或公司系统。
 
 ## 我与 AI 的分工
 
@@ -39,7 +45,8 @@ Shawn Xu 主导问题识别、需求拆解、流程与约束设计、证据规�
 
 - React 19 + TypeScript
 - Next.js App Router API 兼容层（vinext）
-- 本地静态 `DemoScenario`，无业务后端 API
+- 本地静态 `DemoScenario` 与 `V13Scenario`，无业务后端 API
+- 纯前端状态机；刷新后回到初始状态
 - Vitest + Testing Library
 - Netlify 静态托管
 
@@ -52,7 +59,7 @@ npm install
 npm run dev
 ```
 
-打开 `http://localhost:3000`，或直接访问 `http://localhost:3000/demo`。
+打开 `http://localhost:3000`，或直接访问 `/demo`、`/v13`。
 
 ## 验证命令
 
@@ -64,7 +71,7 @@ npm run build:static
 npm run test:rendered
 ```
 
-测试覆盖 Demo 状态顺序、重新开始、候选人分组、评分证据、首页入口、完整交互路径和公开源码安全扫描。
+测试覆盖两个 Demo 的状态顺序、规则版本、策略批准、重新开始、候选人分组、评分证据、三条公共路由和公开源码安全扫描。
 
 ## 隐私与安全
 
@@ -73,6 +80,7 @@ npm run test:rendered
 - 不加载真实候选人、公司或实习数据
 - 不发送产品级网络请求
 - 不包含 API Key 或内部系统地址
+- 不提供真实搜索 action、外部人才链接或浏览器持久化
 
 详见 [PRIVACY.md](./PRIVACY.md) 与 [设计决策](./docs/design-decisions.md)。
 
@@ -80,9 +88,9 @@ npm run test:rendered
 
 ```text
 app/          页面与全局视觉系统
-components/   三分钟交互 Demo
-data/         完全合成的 DemoScenario
-lib/          Demo 状态机与分组逻辑
+components/   三分钟 Demo 与 V1.3 展示组件
+data/         完全合成的 DemoScenario / V13Scenario
+lib/          两套状态机与分组逻辑
 tests/        状态、页面与安全测试
 public/       图标与社交分享图
 ```
