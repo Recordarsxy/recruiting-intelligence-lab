@@ -1,12 +1,20 @@
 # Recruiting Intelligence Lab
 
-一个独立、脱敏、可公开体验的招聘工作流作品集项目。它包含三分钟招聘案例与 V1.3 Public Showcase，用来展示 Shawn Xu 如何通过 Vibe Coding 把业务经验转化为可运行、可测试、可解释的系统。
+一个独立、脱敏、可公开体验的招聘工作流作品集项目。它包含三分钟招聘案例与 V1.3 Public Showcase，用来展示 Shawn Xu 如何通过 AI 辅助原型开发，把业务经验转化为可运行、可测试、可解释的系统。
 
 > 在线体验：[recruiting-intelligence-lab-shawn.netlify.app](https://recruiting-intelligence-lab-shawn.netlify.app)
 
+## 项目速览
+
+- **Problem**：招聘寻访涉及 JD 理解、约束提取、搜索策略和候选人判断，多处依赖重复操作与缺少证据标准的人工判断。
+- **Workflow**：JD 理解 → 规则人工审核 → 搜索策略 → 模拟检索 → 人才分组 → 证据评估 → Human-in-the-loop 最终复核。
+- **My Role**：负责问题定义、需求拆解、业务规则、证据标准、安全边界、调试和验收；Codex 辅助 React / TypeScript 实现与测试。
+- **Result**：交付可免登录访问的三分钟 Demo 与 V1.3 展示版，并用自动化测试覆盖关键状态、公共路由和公开源码安全边界。
+- **Boundary**：全部使用合成数据和预生成 AI 输出，不连接真实招聘平台、数据库、模型 API 或实习公司系统，不替代招聘决策。
+
 ## 简历介绍
 
-独立识别招聘寻访中的重复性工作，通过 Vibe Coding 构建 AI 招聘工作流原型，将 JD 理解、搜索策略和候选人证据评估串联为可交互 Demo。
+独立识别招聘寻访中的重复性工作，通过 AI 辅助原型开发构建招聘工作流，将 JD 理解、搜索策略和候选人证据评估串联为可交互 Demo。
 
 ## 体验入口
 
